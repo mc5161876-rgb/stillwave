@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stillwave</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1d1930;color:#f3ecf4;overflow:hidden;font:15px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 12px #1a142bcc;transition:opacity .25s;opacity:0}
+#time{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.01em}
+#split{position:absolute;left:0;right:0;top:98px;text-align:center;font-size:16px;opacity:0;transition:opacity .3s}
+#speed{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:19px;font-weight:600;opacity:.85}#speed::after{content:' u/s';font-weight:400;font-size:14px}
+#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fffc;box-shadow:0 0 4px #0008}
+#hint{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-size:16px;opacity:0;transition:opacity .4s}
+#mode{position:absolute;left:26px;top:26px;font-size:14px;opacity:.8}
+#menu,#done{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 0 4vh 8vw;background:linear-gradient(90deg,#171128d9,#17112866 45%,transparent 75%);transition:opacity .25s}
+#menu.off,#done.off{opacity:0;pointer-events:none}
+h1{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.035em;font-weight:650;margin:0 0 14px}p{margin:0 0 26px;max-width:34ch;color:#dcd2e4;font-size:17px}
+button{font:inherit;font-weight:600;font-size:18px;color:#1c1530;background:#ffe3d3;border:0;border-radius:999px;padding:13px 30px;cursor:pointer}button:hover{background:#fff}button.q{background:none;color:#f3ecf4;padding:13px 18px}button.q:hover{color:#ffd9c4}button:focus-visible{outline:3px solid #8fc7ff;outline-offset:3px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:30px 0 24px;color:#d5cadf}.keys b{color:#fff;font-weight:600}
+label{display:flex;align-items:center;gap:12px;color:#d5cadf}input[type=number]{width:84px;font:inherit;color:#fff;background:#0004;border:1px solid #fff5;border-radius:10px;padding:7px 10px;-webkit-user-select:text;user-select:text}
+#maps{display:flex;gap:4px;margin:0 0 22px -14px}button.map{background:none;color:#e6dcea;font-size:16px;font-weight:500;padding:8px 14px;border-radius:10px}button.map:hover{background:#ffffff1c;color:#fff}button.map[aria-pressed=true]{color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-height:760px){.keys{gap:1px 18px;margin:18px 0 14px;font-size:14px}#maps{margin-bottom:10px}h1{font-size:clamp(40px,9vh,64px);margin-bottom:8px}#menu p{margin-bottom:16px;font-size:16px}#menu{padding-bottom:0}}@media(max-height:560px){.keys{display:none}#menu label{margin-top:20px}}
+body::after{content:'';position:fixed;inset:0;background:#12121c;pointer-events:none;transition:opacity .25s}body.on::after{opacity:0}
+#done .t{font-size:clamp(56px,9vw,120px);font-weight:650;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:8px}
+</style></head><body><canvas id="c"></canvas>
+<div id="hud"><div id="dot"></div><div id="mode"></div><div id="time">0.000</div><div id="split"></div><div id="hint"></div><div id="speed"></div></div>
+<div id="menu"><div id="maps" role="group" aria-label="Map"></div><h1 id="title">Stillwave</h1><p id="lead">Surf the frozen waves. Reach the light.</p><div><button id="play">Surf</button><button id="watch" class="q">Watch a run</button></div>
+<div class="keys"><b>W</b><span>run off the edge, then let go</span><b>A / D</b><span>hold toward the wave, turn with the mouse</span><b>F</b><span>inspect the knife</span><b>Click</b><span>slash, right click to stab</span><b>E</b><span>flick</span><b>Q</b><span>switch weapon</span><b>Space</b><span>jump, hold to keep hopping</span><b>R</b><span>restart instantly</span><b>T</b><span>retry from the last wave (practice)</span><b>L</b><span>lively or calm world</span><b>M</b><span>sound on or off</span></div>
+<label>CS sensitivity <input id="sens" type="number" min="0.05" max="20" step="0.05"></label></div>
+<div id="done" class="off"><div class="t" id="ft"></div><p id="fd"></p><div><button id="again">Again</button><button id="menuB" class="q">Menu</button></div></div>
+<script type="module" src="main.js"></script></body></html>
